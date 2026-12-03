@@ -1,0 +1,174 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: radial-gradient(ellipse at 60% 20%, #2d1b69 0%, #11101d 45%, #0d1b2a 100%);
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  padding: 24px;
+}
+
+.brand {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(167, 139, 250, 0.5);
+}
+
+.calculator {
+  width: min(380px, 100%);
+  border-radius: 32px;
+  overflow: hidden;
+  box-shadow:
+    0 40px 100px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  background: #18182a;
+}
+
+/* ── Display ── */
+.display {
+  padding: 32px 28px 24px;
+  text-align: right;
+  background: linear-gradient(180deg, #0c0c1c 0%, #131320 100%);
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+#expression {
+  font-size: 14px;
+  font-weight: 400;
+  color: #5a5a7a;
+  min-height: 20px;
+  letter-spacing: 0.4px;
+  word-break: break-all;
+}
+
+#result {
+  font-size: 56px;
+  font-weight: 300;
+  color: #f0f0ff;
+  letter-spacing: -2px;
+  word-break: break-all;
+  transition: font-size 0.12s ease;
+  line-height: 1;
+}
+
+#result.small  { font-size: 36px; letter-spacing: -1px; }
+#result.xsmall { font-size: 24px; letter-spacing: 0; }
+
+/* ── Button Grid ── */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 20px;
+  background: #18182a;
+}
+
+.btn {
+  height: 74px;
+  font-size: 19px;
+  font-weight: 500;
+  font-family: inherit;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.14s ease, transform 0.08s ease, box-shadow 0.14s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ripple shimmer on click */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.06);
+  opacity: 0;
+  transition: opacity 0.12s;
+  border-radius: inherit;
+}
+.btn:active::after { opacity: 1; }
+
+/* ── Number buttons ── */
+.btn {
+  background: #22223a;
+  color: #ddddf5;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+.btn:hover  { background: #2c2c48; box-shadow: 0 4px 12px rgba(0,0,0,0.35); }
+.btn:active { transform: scale(0.93); }
+
+/* ── Function buttons (AC, +/-) ── */
+.btn.fn {
+  background: #2e2e50;
+  color: #a0a0d0;
+}
+.btn.fn:hover { background: #383860; }
+
+/* ── Operator buttons ── */
+.btn.operator {
+  background: #2a1f5e;
+  color: #c4b5fd;
+  font-size: 20px;
+  box-shadow: 0 2px 8px rgba(124, 58, 237, 0.2);
+}
+.btn.operator:hover {
+  background: #352870;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.3);
+}
+
+/* ── Equals button ── */
+.btn.equals {
+  background: linear-gradient(145deg, #7c3aed, #5b21b6);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 600;
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.45);
+}
+.btn.equals:hover {
+  background: linear-gradient(145deg, #8b5cf6, #6d28d9);
+  box-shadow: 0 6px 28px rgba(124, 58, 237, 0.6);
+}
+.btn.equals:active { transform: scale(0.93); }
+
+/* ── Span 2 (AC, 0) ── */
+.btn.span2 {
+  grid-column: span 2;
+  text-align: center;
+  padding-left: 0;
+}
+
+.btn.fn.span2 {
+  text-align: left;
+  padding-left: 28px;
+}
+
+.hint {
+  font-size: 11px;
+  color: rgba(167, 139, 250, 0.3);
+  letter-spacing: 1.5px;
+  text-align: center;
+  padding-bottom: 4px;
+}
+
+/* ── Keyboard active highlight ── */
+.btn.active-key {
+  transform: scale(0.93);
+  box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.5);
+}
